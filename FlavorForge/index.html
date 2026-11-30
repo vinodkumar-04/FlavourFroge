@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlavorForge | FridgeRescue</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-required">
+
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <a class="logo auth-logo" href="#">Flavor<span>Forge.</span></a>
+        <p class="auth-kicker">YOUR PERSONAL KITCHEN ASSISTANT</p>
+        <h1 id="authHeading">Welcome back</h1>
+        <p class="auth-description" id="authDescription">Log in to discover recipes made from what you have.</p>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="loginTab">Log in</button>
+            <button type="button" class="auth-tab" id="signupTab">Create account</button>
+        </div>
+
+        <form id="authForm">
+            <label for="authName" id="nameLabel" hidden>Your name</label>
+            <input id="authName" type="text" placeholder="Your name" autocomplete="name" hidden>
+
+            <label for="authEmail">Email address</label>
+            <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+            <label for="authPassword">Password</label>
+            <input id="authPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="current-password" required>
+
+            <button class="primary-btn auth-submit" id="authSubmit" type="submit">Log in</button>
+            <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        </form>
+        <p class="auth-note">New here? If you log in with an email that has no account yet, we'll create one for you.</p>
+    </div>
+</div>
+
+
+<header class="navbar">
+    <a class="logo" href="#">Flavor<span>Forge.</span></a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#pantry">My Ingredients</a>
+        <a href="#recipes">Explore Recipes</a>
+        <a href="#favorites">Favorites</a>
+    </nav>
+    <div class="nav-account">
+        <span id="signedInLabel"></span>
+        <button type="button" id="logoutButton" class="logout-btn">Log out</button>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">✦ YOUR PERSONAL AI-INSPIRED CHEF</span>
+            <h1>Less waste.<br><span>More taste.</span></h1>
+            <p>Turn the ingredients sitting in your fridge into something extraordinary. Select what you have and discover your next meal.</p>
+            <a href="#pantry" class="primary-btn">Find My Recipes ↗</a>
+            <div class="hero-stats">
+                <div><strong>40+</strong><small>Recipe ideas</small></div>
+                <div><strong>100%</strong><small>Smart matching</small></div>
+                <div><strong>0</strong><small>Food wasted</small></div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900" alt="Fresh colorful food">
+            <div class="floating-card">
+                <span>✦ FRIDGE RESCUE</span>
+                <strong>Good food deserves<br>another chance.</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="pantry section" id="pantry">
+        <div class="section-heading">
+            <span class="eyebrow">01 / YOUR PANTRY</span>
+            <h2>What's in your fridge?</h2>
+            <p>Select the ingredients you already have.</p>
+        </div>
+
+        <div class="ingredient-box">
+            <div class="ingredient-top">
+                <h3>Choose ingredients</h3>
+                <span id="selectedCount">0 selected</span>
+            </div>
+
+            <div class="ingredient-tags" id="ingredientTags"></div>
+
+            <div class="custom-search">
+                <input id="customIngredient" type="text" placeholder="Add your own ingredient...">
+                <button id="addIngredient">+ Add</button>
+            </div>
+
+            <div class="selected-list" id="selectedList">
+                Select ingredients to get started.
+            </div>
+
+            <button class="primary-btn search-btn" id="findRecipes">
+                Discover My Recipes ↗
+            </button>
+        </div>
+    </section>
+
+    <section class="recipes section" id="recipes">
+        <div class="section-heading">
+            <span class="eyebrow">02 / DISCOVER</span>
+            <h2>Your recipe collection.</h2>
+            <p>Recipes ranked by how many ingredients you already own.</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-filter="all">All Recipes</button>
+            <button class="filter" data-filter="quick">Under 20 min</button>
+            <button class="filter" data-filter="veg">Vegetarian</button>
+        </div>
+
+        <div id="recipeResults" class="recipe-grid">
+            <div class="empty-state">
+                <span>🥗</span>
+                <h3>Your next meal awaits.</h3>
+                <p>Select ingredients above and click Discover My Recipes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="favorites section" id="favorites">
+        <div class="section-heading">
+            <span class="eyebrow">03 / YOUR COLLECTION</span>
+            <h2>Saved with love.</h2>
+            <p>Your favorite recipes, all in one place.</p>
+        </div>
+        <div id="favoriteResults" class="recipe-grid">
+            <p class="muted">No favorite recipes saved yet.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <a class="logo" href="#">Flavor<span>Forge.</span></a>
+    <p>Made for smarter kitchens and happier plates.</p>
+    <small>© 2026 FlavorForge | FridgeRescue Hackathon Project</small>
+</footer>
+
+<div class="modal" id="recipeModal">
+    <div class="modal-content">
+        <button class="close-btn" id="closeModal">×</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
